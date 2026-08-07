@@ -7,6 +7,11 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<C-z>", "<NOP>", { noremap = true, silent = true })
 vim.keymap.set("v", "<C-z>", "<NOP>", { noremap = true, silent = true })
 
+vim.keymap.set("n", "<leader>us", function()
+  vim.wo.spell = not vim.wo.spell
+  vim.notify("Spell checking " .. (vim.wo.spell and "enabled" or "disabled"))
+end, { desc = "Toggle Spelling" })
+
 -- Split window
 vim.keymap.set("n", "<leader>w", ":vsp<CR>", { noremap = true, silent = true })
 -- Map Ctrl + h/j/k/l to switch between split windows
