@@ -15,6 +15,7 @@ return {
     opts = function(_, opts)
       -- Ensure opts.servers exists
       opts.servers = opts.servers or {}
+      opts.servers.omnisharp = { enabled = false }
 
       -- Custom setup overrides
       opts.setup = opts.setup or {}
