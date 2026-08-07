@@ -1,4 +1,11 @@
 return {
+  {
+    "seblyng/roslyn.nvim",
+    opts = {
+      filewatching = "auto",
+      broad_search = false,
+    },
+  },
   -- Enable LazyVim angular extra (includes angularls config similar to your manual one)
   { import = "lazyvim.plugins.extras.lang.angular" },
 
@@ -8,19 +15,6 @@ return {
     opts = function(_, opts)
       -- Ensure opts.servers exists
       opts.servers = opts.servers or {}
-
-      -- OmniSharp (custom, not handled by LazyVim)
-      opts.servers.omnisharp = {
-        cmd = {
-          vim.fn.stdpath("data") .. "/mason/bin/OmniSharp",
-          "--languageserver",
-          "--hostPID",
-          tostring(vim.fn.getpid()),
-        },
-        handlers = {
-          ["textDocument/publishDiagnostics"] = function() end, -- Disable diagnostics
-        },
-      }
 
       -- Custom setup overrides
       opts.setup = opts.setup or {}
