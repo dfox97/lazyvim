@@ -21,7 +21,7 @@ Built on Neovim 0.12 built-ins: `vim.pack` (package manager), `vim.lsp.config`/`
 
 Neovim uses this config by default when the repo is cloned to `~\AppData\Local\nvim` (checkout this branch). Your old setup stays on the `windows` branch.
 
-First start: `vim.pack.add` clones plugins automatically. Then `:TSInstall typescript javascript css html vue c_sharp astro` for parsers (needs `tree-sitter-cli >= 0.22` + MSVC Build Tools; `npm i -g tree-sitter-cli`, run nvim from a "x64 Native Tools Command Prompt" or use `nvim-pack-data\nvim-msvc.bat` equivalent).
+First start: `vim.pack.add` clones plugins automatically. Then `:TSInstall typescript css html vue c_sharp astro` for parsers (needs `tree-sitter-cli >= 0.22` + MSVC Build Tools; `npm i -g tree-sitter-cli`, run nvim from a "x64 Native Tools Command Prompt" or use `nvim-pack-data\nvim-msvc.bat` equivalent).
 
 ## Layout
 
