@@ -10,7 +10,7 @@ Built on Neovim 0.12 built-ins: `vim.pack` (package manager), `vim.lsp.config`/`
 |---|---|---|
 | git | vim.pack | [git-scm.com](https://git-scm.com) |
 | Neovim 0.12+ | everything | [neovim.io](https://neovim.io) |
-| node + npm | TS/JS/HTML/CSS/ESLint/Angular/nx servers | `npm i -g @vtsls/language-server typescript vscode-langservers-extracted @angular/language-server nxls` |
+| node + npm | TS/JS/HTML/CSS/ESLint servers | `npm i -g @vtsls/language-server typescript vscode-langservers-extracted` |
 | dotnet SDK 8+ | C# (roslyn) | `dotnet tool install -g roslyn-language-server` |
 | marksman | markdown | `scoop install marksman` or [releases](https://github.com/artempyanykh/marksman/releases) |
 | fzf | pickers (optional) | `winget install junegunn.fzf` |
@@ -21,7 +21,7 @@ Built on Neovim 0.12 built-ins: `vim.pack` (package manager), `vim.lsp.config`/`
 
 Neovim uses this config by default when the repo is cloned to `~\AppData\Local\nvim` (checkout this branch). Your old setup stays on the `windows` branch.
 
-First start: `vim.pack.add` clones plugins automatically. Then `:TSInstall typescript css html vue c_sharp astro` for parsers (needs `tree-sitter-cli >= 0.22` + MSVC Build Tools; `npm i -g tree-sitter-cli`). Because `TSInstall` compiles asynchronously, run nvim from a "x64 Native Tools Command Prompt" (or via `%LOCALAPPDATA%\nvim-data\nvim-msvc.bat`) and wait for the "Language installed" messages. Bundled with 0.12 already: c, lua, markdown, vim, vimdoc, query.
+First start: `vim.pack.add` clones plugins automatically. Then `:TSInstall typescript css html c_sharp` for parsers (needs `tree-sitter-cli >= 0.22` + MSVC Build Tools; `npm i -g tree-sitter-cli`). Because `TSInstall` compiles asynchronously, run nvim from a "x64 Native Tools Command Prompt" (or via `%LOCALAPPDATA%\nvim-data\nvim-msvc.bat`) and wait for the "Language installed" messages. Bundled with 0.12 already: c, lua, markdown, vim, vimdoc, query.
 
 ## Layout
 

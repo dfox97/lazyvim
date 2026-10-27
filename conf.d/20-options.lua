@@ -39,9 +39,6 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
   pattern = "*.njk",
   command = "set filetype=html",
 })
--- angular treesitter lang for component templates
-vim.treesitter.language.register("angular", "angular.html")
-
 -- keymaps (ported)
 local map = vim.keymap.set
 map("n", "<C-z>", "<NOP>", { noremap = true, silent = true })

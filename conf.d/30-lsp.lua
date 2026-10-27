@@ -20,23 +20,6 @@ if vtsls_cmd then
   vim.lsp.config("vtsls", { cmd = vtsls_cmd })
 end
 
--- Angular: mason package entry (probe locations point at the package)
-local angular_pkg = mason .. "/packages/angular-language-server"
-if vim.uv.fs_stat(angular_pkg) then
-  local lib = angular_pkg .. "/node_modules/@angular/language-server"
-  vim.lsp.config("angularls", {
-    cmd = {
-      "node",
-      lib .. "/bin/ngserver",
-      "--stdio",
-      "--tsProbeLocations",
-      lib,
-      "--ngProbeLocations",
-      lib,
-    },
-  })
-end
-
 -- roslyn.nvim (C#) handles its own cmd via dotnet tool on PATH
 vim.lsp.config("roslyn", {})
 
@@ -61,8 +44,6 @@ local servers = {
   "html",
   "cssls",
   "eslint",
-  "angularls",
-  "nxls",
   "marksman",
   "roslyn",
   "lua_ls",
@@ -75,17 +56,10 @@ vim.api.nvim_create_autocmd("FileType", {
     local ft_map = {
       typescript = "vtsls",
       typescriptreact = "vtsls",
-      typescriptreact = "vtsls",
       javascript = "vtsls",
       javascriptreact = "vtsls",
-      vue = "vtsls",
       html = "html",
-      htmlangular = "angularls",
       css = "cssls",
-      scss = "cssls",
-      less = "cssls",
-      json = "nxls",
-      jsonc = "nxls",
       markdown = "marksman",
       mdx = "marksman",
       cs = "roslyn",
