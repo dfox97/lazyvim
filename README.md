@@ -1,41 +1,40 @@
-# 💤 LazyVim - Full‑Stack Web Dev Setup
+# slim Neovim 0.12 config (`slim-0.12` branch)
 
-A tailored LazyVim configuration optimized for **full‑stack web development**, with a focus on **Angular**, **Node.js**, and modern JavaScript/TypeScript workflows.
+Built on Neovim 0.12 built-ins: `vim.pack` (package manager), `vim.lsp.config`/`vim.lsp.enable` (LSP), `vim.treesitter.start` (highlighting), native completion (`vim.opt.autocomplete`).
 
-## ✨ Features
-- Angular‑friendly LSP, formatting, and diagnostics
-- Node.js debugging and tooling integrations
-- Git enhancements with diffs, signs, and inline blame
-- Fuzzy finding, file navigation, and AI‑assisted coding
-- Sensible defaults from LazyVim, extended for real‑world dev work
+~10 plugins, no lazy.nvim, no LazyVim, no Mason. All config is `conf.d/*.lua`, executed alphabetically.
 
-## 🚀 Getting Started
-Clone this config into your Neovim directory:
-```
-git clone https://github.com/dfox97/lazyvim ~/.config/nvim
-```
-Open Neovim and Lazy will automatically install plugins and set up the environment.
+## Prerequisites
 
-## 🛠 Technologies Supported
-- **Angular** (TS Server / Angular Language Service)
-- **Node.js** (debugging, linting, formatting)
-- **TypeScript & JavaScript**
-- HTML, CSS, JSON, Markdown, and API workflows
+| Tool | Needed for | Install |
+|---|---|---|
+| git | vim.pack | [git-scm.com](https://git-scm.com) |
+| Neovim 0.12+ | everything | [neovim.io](https://neovim.io) |
+| node + npm | TS/JS/HTML/CSS/ESLint/Angular/nx servers | `npm i -g @vtsls/language-server typescript vscode-langservers-extracted @angular/language-server nxls` |
+| dotnet SDK 8+ | C# (roslyn) | `dotnet tool install -g roslyn-language-server` |
+| marksman | markdown | `scoop install marksman` or [releases](https://github.com/artempyanykh/marksman/releases) |
+| fzf | pickers (optional) | `winget install junegunn.fzf` |
+| lua-language-server | lua (optional) | [releases](https://github.com/LuaLS/lua-language-server/releases) |
+| stylua, prettierd, shfmt | formatting (optional) | `scoop install stylua` / `npm i -g @fsouza/prettierd` |
 
-## 📁 Structure Overview
-Key config files inside `lua/`:
-- `config/` – options, keymaps, autocmds, Lazy setup
-- `plugins/` – custom plugin configs like LSP, DAP, Git tools, AI helpers
+## Usage
 
-## 💡 Usage
-- `<leader>ff` – find files
-- `<leader>fg` – live grep
-- `<leader>gd` – git diff view
-- `<leader>rn` – rename symbol
-- `<leader>ca` – code actions
-- `<F5>` – start Node.js debug session
+Neovim uses this config by default when the repo is cloned to `~\AppData\Local\nvim` (checkout this branch). Your old setup stays on the `windows` branch.
 
-## 🤝 Notes
-This setup is meant as a strong starting point for building Angular/Node projects efficiently. Feel free to extend it as your stack evolves.
+First start: `vim.pack.add` clones plugins automatically. Then `:TSInstall typescript javascript css html vue c_sharp astro` for parsers (needs `tree-sitter-cli >= 0.22` + MSVC Build Tools; `npm i -g tree-sitter-cli`, run nvim from a "x64 Native Tools Command Prompt" or use `nvim-pack-data\nvim-msvc.bat` equivalent).
 
-Based on [LazyVim](https://github.com/LazyVim/LazyVim). Refer to the [documentation](https://lazyvim.github.io/installation) to get started.
+## Layout
+
+- `init.lua` — loads `conf.d/*.lua` in order
+- `10-plugins.lua` — `vim.pack.add` declarations
+- `20-options.lua` — options + keymaps (ported)
+- `30-lsp.lua` — `vim.lsp.config` + `vim.lsp.enable`
+- `40-plugin-config.lua` — per-plugin setup
+
+## Update plugins
+
+`:PackUpdate` — review, then `:write` to confirm. Lockfile `nvim-pack-lock.json` should be committed.
+
+## LSP server binaries
+
+Existing Mason downloads under `stdpath("data")/mason/packages` are used directly. Standalone exes (e.g. marksman) go in `stdpath("data")/bin`.
