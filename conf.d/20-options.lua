@@ -25,6 +25,8 @@ opt.diffopt:append("vertical")
 opt.updatetime = 50
 opt.laststatus = 3
 opt.cursorline = true
+-- Block in normal mode, thin vertical bar in insert mode, underline in replace mode.
+opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20"
 vim.g.mapleader = " "
 
 -- Native 0.12 completion UI (blink.cmp overrides when loaded)
@@ -65,6 +67,8 @@ map("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle File Explorer"
 -- fzf-lua pickers
 map("n", "<leader><leader>", "<cmd>FzfLua files<cr>", { desc = "Find Files" })
 map("n", "<leader>ff", "<cmd>FzfLua live_grep<cr>", { desc = "Grep" })
+map("n", "<leader>sG", "<cmd>FzfLua live_grep<cr>", { desc = "Search Project Text" })
+map("n", "<leader>sw", "<cmd>FzfLua grep_cword<cr>", { desc = "Search Word Under Cursor" })
 map("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "Buffers" })
 map("n", "<leader>fD", "<cmd>FzfLua files cwd=%:p:h<cr>", { desc = "Find Files in Current Dir" })
 
