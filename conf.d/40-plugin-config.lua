@@ -1,5 +1,10 @@
 -- 40-plugin-config.lua — setup calls for plugins that need more than defaults.
 local ok, err = pcall(function()
+  -- VS Code dark theme
+  vim.o.background = "dark"
+  require("vscode").setup({})
+  vim.cmd.colorscheme("vscode")
+
   -- gitsigns
   require("gitsigns").setup()
 
@@ -19,7 +24,29 @@ local ok, err = pcall(function()
     )
     fzf_bin = matches[1] or ""
   end
-  require("fzf-lua").setup(fzf_bin ~= "" and { fzf_bin = fzf_bin } or {})
+  require("fzf-lua").setup({
+    fzf_bin = fzf_bin ~= "" and fzf_bin or nil,
+    -- Derive fzf's terminal colours from the active Neovim theme.
+    fzf_colors = true,
+    file_icons = true,
+    winopts = {
+      height = 0.85,
+      width = 0.85,
+      border = "rounded",
+      preview = { border = "rounded" },
+    },
+  })
+
+  -- Neo-tree: themed sidebar with file icons and Git status.
+  require("neo-tree").setup({
+    close_if_last_window = true,
+    popup_border_style = "rounded",
+    window = { position = "left", width = 32 },
+    filesystem = {
+      follow_current_file = { enabled = true },
+      use_libuv_file_watcher = true,
+    },
+  })
 
   -- render-markdown
   require("render-markdown").setup({})

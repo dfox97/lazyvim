@@ -59,6 +59,9 @@ map("n", "<A-Down>", ":m .+1<CR>==", { silent = true })
 map("n", "zo", "za", { silent = true })
 map("i", "<C-c>", "<Esc>", { noremap = true })
 
+-- Neo-tree explorer
+map("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle File Explorer" })
+
 -- fzf-lua pickers
 map("n", "<leader><leader>", "<cmd>FzfLua files<cr>", { desc = "Find Files" })
 map("n", "<leader>ff", "<cmd>FzfLua live_grep<cr>", { desc = "Grep" })

@@ -4,7 +4,16 @@ local pack = vim.pack
 
 -- Parsers: nvim-treesitter `main` branch installs prebuilt parsers itself via TSInstall.
 pack.add({
-  -- UI / editing essentials (7 plugins, down from ~40)
+  -- Colour scheme
+  { src = "https://github.com/Mofiqul/vscode.nvim" },
+
+  -- File explorer and shared UI dependencies
+  { src = "https://github.com/nvim-lua/plenary.nvim" },
+  { src = "https://github.com/MunifTanjim/nui.nvim" },
+  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+  { src = "https://github.com/nvim-neo-tree/neo-tree.nvim", version = "v3.x" },
+
+  -- UI / editing essentials
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/kevinhwang91/nvim-ufo" },
