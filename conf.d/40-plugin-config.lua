@@ -1,4 +1,7 @@
 -- 40-plugin-config.lua — setup calls for plugins that need more than defaults.
+-- Set to false and restart to try the UI without Nerd Font icons.
+local use_nerd_font = true
+
 local ok, err = pcall(function()
   -- VS Code dark theme
   vim.o.background = "dark"
@@ -9,7 +12,15 @@ local ok, err = pcall(function()
   require("gitsigns").setup()
 
   -- which-key
-  require("which-key").setup()
+  local plain_keys = {}
+  for _, key in ipairs({ "Up", "Down", "Left", "Right", "C", "M", "D", "S", "CR", "Esc",
+    "ScrollWheelDown", "ScrollWheelUp", "NL", "BS", "Space", "Tab",
+    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12" }) do
+    plain_keys[key] = key .. " "
+  end
+  require("which-key").setup(use_nerd_font and {} or {
+    icons = { mappings = false, breadcrumb = ">", separator = "->", keys = plain_keys },
+  })
 
   -- ufo folding
   require("ufo").setup()
@@ -28,7 +39,9 @@ local ok, err = pcall(function()
     fzf_bin = fzf_bin ~= "" and fzf_bin or nil,
     -- Derive fzf's terminal colours from the active Neovim theme.
     fzf_colors = true,
-    file_icons = true,
+    file_icons = use_nerd_font,
+    git_icons = use_nerd_font,
+    color_icons = use_nerd_font,
     winopts = {
       height = 0.85,
       width = 0.85,
@@ -40,6 +53,22 @@ local ok, err = pcall(function()
   -- Neo-tree: themed sidebar with file icons and Git status.
   require("neo-tree").setup({
     close_if_last_window = true,
+    default_component_configs = use_nerd_font and {} or {
+      indent = { expander_collapsed = ">", expander_expanded = "v" },
+      icon = {
+        folder_closed = ">", folder_open = "v", folder_empty = ">",
+        folder_empty_open = "v", default = "-", selected = "*",
+        -- Override the provider so the installed devicons plugin is not used.
+        provider = function() end,
+      },
+      git_status = {
+        symbols = {
+          added = "A", deleted = "D", modified = "M", renamed = "R",
+          untracked = "?", ignored = "!", unstaged = "U", staged = "S", conflict = "C",
+        },
+      },
+      diagnostics = { symbols = { error = "E", warn = "W", info = "I", hint = "H" } },
+    },
     popup_border_style = "rounded",
     window = { position = "left", width = 32 },
     filesystem = {
@@ -49,7 +78,8 @@ local ok, err = pcall(function()
   })
 
   -- render-markdown
-  require("render-markdown").setup({})
+  -- Show ordinary Markdown during the trial rather than icon-based decorations.
+  require("render-markdown").setup({ enabled = use_nerd_font })
 
   -- roslyn.nvim (C#): point at dotnet tool binary
   require("roslyn").setup({

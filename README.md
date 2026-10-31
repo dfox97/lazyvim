@@ -95,6 +95,14 @@ First start: `vim.pack.add` clones plugins automatically; accept any installatio
 
 The default colourscheme is **VS Code Dark** (`vscode.nvim`).
 
+### Trying the UI without a Nerd Font
+
+In `conf.d/40-plugin-config.lua`, `local use_nerd_font = false` enables the font-free trial. Restart Neovim and try `Space e`, `Space Space`, and the which-key popup using a regular terminal font (for example, Consolas).
+
+The trial hides fzf-lua icons, uses text symbols in Neo-tree and which-key, and disables Markdown rendering decorations. Colours, borders, highlighting, and plugin installations are unchanged. Neo-tree Git labels are `A` added, `D` deleted, `M` modified, `R` renamed, `?` untracked, `!` ignored, `U` unstaged, `S` staged, and `C` conflict.
+
+To restore the original appearance, set **`local use_nerd_font = true`**, select your Nerd Font in the terminal, and restart Neovim. No plugins need reinstalling.
+
 ## Layout
 
 - `init.lua` — loads `conf.d/*.lua` in order
